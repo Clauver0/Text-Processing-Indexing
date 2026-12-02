@@ -1,4 +1,4 @@
-package ti.wawan;
+package id.ac.usd.ti.wawan;
 import org.apache.lucene.analysis.CharArraySet;
 import org.apache.lucene.analysis.id.IndonesianAnalyzer;
 import org.apache.lucene.analysis.Analyzer;
