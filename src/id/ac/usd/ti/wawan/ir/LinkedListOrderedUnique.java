@@ -50,4 +50,20 @@ public class LinkedListOrderedUnique<E> extends LinkedList<E> {
         }
         return temp;
     }
+    
+    public boolean delete(E e) {
+        ListIterator<E> iterator = this.listIterator();
+
+        while (iterator.hasNext()) {
+            E temp = iterator.next();
+
+            if (((Comparable) temp).compareTo(e) == 0) {
+                iterator.remove();
+                return true;
+            }
+        }
+
+        return false;
+    }
+
 }
