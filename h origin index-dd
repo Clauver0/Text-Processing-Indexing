@@ -1,0 +1,20 @@
+*   [33m9844bb4[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mindex-dd[m[33m, [m[1;31morigin/index-dd[m[33m)[m Merge remote-tracking branch 'origin/main' into index-dd
+[31m|[m[32m\[m  
+[31m|[m * [33mba44f15[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Implementasi deletion Linked List - Aurel
+[31m|[m * [33me11b964[m[33m ([m[1;31morigin/stopword[m[33m)[m Delete jar/Proyek_NLP_Bahasa_Lokal.pdf
+[31m|[m *   [33m70fdad8[m Merge pull request #5 from Clauver0/stopword
+[31m|[m [33m|[m[34m\[m  
+[31m|[m [33m|[m * [33me399c35[m gabung dan preprocessing test
+[31m|[m [33m|[m[33m/[m  
+[31m|[m *   [33ma64fe07[m Merge pull request #4 from Clauver0/stopword
+[31m|[m [35m|[m[36m\[m  
+[31m|[m [35m|[m * [33m65800b4[m benerin nama package
+[31m|[m [35m|[m[35m/[m  
+[31m|[m *   [33m5fc2a17[m Merge pull request #3 from Clauver0/stopword
+[31m|[m [1;31m|[m[1;32m\[m  
+[31m|[m [1;31m|[m *   [33m90e43dd[m Merge branch 'main' of https://github.com/Clauver0/Text-Processing-Indexing into stopword
+[31m|[m [1;31m|[m [1;33m|[m[1;31m\[m  
+[31m|[m [1;31m|[m [1;33m|[m[1;31m/[m  
+[31m|[m [1;31m|[m[1;31m/[m[1;33m|[m   
+[31m|[m * [1;33m|[m   [33m9c7db12[m Merge pull request #2 from Clauver0/stopword
+[31m|[m [1;35m|[m[1;36m\[m [1;33m\[m  

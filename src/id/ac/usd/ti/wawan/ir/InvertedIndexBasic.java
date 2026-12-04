@@ -38,6 +38,43 @@ public class InvertedIndexBasic {
             vTerm.addDocument(pDocument);
         }
     }
+
+    // cek kata 
+    public LinkedListOrderedUnique<Document> cekKata(String kata){
+            Term t  = termList.get(new Term  (kata));// t tempat untuk menampung kata yanga da di termList.            
+            if(t == null){
+                return new LinkedListOrderedUnique<Document>();// linkedlish penyimpanan baru untuk document.
+            }
+            return t.getDocumentList();// mengambil daftar  dokumen t(  mengambil atau mengembalikan).
+    }
+    
+    // untuk mencari 1 kata atau lebih. AND dan OR
+    public LinkedListOrderedUnique<Document>mencari(String[]kata, boolean and){
+        LinkedListOrderedUnique<Document> hasil = new LinkedListOrderedUnique<Document>();
+        
+        if (and ){
+            for (Document d : cekKata(kata[0])){
+                boolean adaDiSemua = true ;
+                
+                for (int i = 1; i < kata.length; i++){
+                    if (cekKata(kata[i]).get(d) == null){
+                           adaDiSemua = false;
+                        
+                    }
+                }
+                if (adaDiSemua) hasil.add(d);
+   
+            }
+        }else{
+            // or dokument cukup membuat salah satu 
+            for (String k : kata) {
+                for (Document d : cekKata(k)) {
+                    hasil.addSort(d); // 
+                }
+            }
+        }
+        return hasil;
+    }
     
     @Override
     public String toString(){
