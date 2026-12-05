@@ -44,47 +44,47 @@ public class MainInvertedIndexBasic {
 //        cobaList.searchTerm("pada hari minggu");
 
   
-        // 1. Bangun inverted index dari doc1.txt sampai doc12.txt
-        String folder = args.length > 0 ? args[0] : "Koleksi";
+//         // 1. Bangun inverted index dari doc1.txt sampai doc12.txt
+//         String folder = args.length > 0 ? args[0] : "Koleksi";
 
-        for (int i = 1; i <= 12; i++) {
-            String nama = "doc" + i + ".txt";
-           // Ganti baris path menjadi seperti ini (perhatikan double backslash \\)
-String path = "D:\\NetBeansProjects\\a\\Koleksi\\" + nama;  // sesuaikan kalau folder ada di dalam proyek
+//         for (int i = 1; i <= 12; i++) {
+//             String nama = "doc" + i + ".txt";
+//            // Ganti baris path menjadi seperti ini (perhatikan double backslash \\)
+// String path = "D:\\NetBeansProjects\\a\\Koleksi\\" + nama;  // sesuaikan kalau folder ada di dalam proyek
 
-            try {
-                Scanner file = new Scanner(new File(path));
-                while (file.hasNext()) {
-                    String kata = file.next().toLowerCase().replaceAll("[^a-z0-9]", "");
-                    if (!kata.isEmpty()) {
-                        index.add(kata, nama);
-                    }
-                }
-                file.close();
-            } catch (FileNotFoundException e) {
-                System.out.println("File tidak ditemukan: " + path);
-            }
-        }
-        System.out.println("Index selesai dibuat.");
+//             try {
+//                 Scanner file = new Scanner(new File(path));
+//                 while (file.hasNext()) {
+//                     String kata = file.next().toLowerCase().replaceAll("[^a-z0-9]", "");
+//                     if (!kata.isEmpty()) {
+//                         index.add(kata, nama);
+//                     }
+//                 }
+//                 file.close();
+//             } catch (FileNotFoundException e) {
+//                 System.out.println("File tidak ditemukan: " + path);
+//             }
+//         }
+//         System.out.println("Index selesai dibuat.");
 
-        //TES 
-        System.out.println("\n=== TES OTOMATIS ===");
-        tes("cekKata(kembang)", index.cekKata("kembang").toString(),
-                "doc1.txt doc3.txt doc5.txt doc6.txt");
-        tes("cekKata(xyz) kata tidak ada", index.cekKata("xyz").toString(), "");
-        tes("mencari 1 kata: kembang", index.mencari(new String[]{"kembang"}, true).toString(),
-                "doc1.txt doc3.txt doc5.txt doc6.txt");
-        tes("mencari AND: kembang api", index.mencari(new String[]{"kembang", "api"}, true).toString(),
-                "doc1.txt doc3.txt doc5.txt doc6.txt");
-        tes("mencari AND: kembang macet", index.mencari(new String[]{"kembang", "macet"}, true).toString(),
-                "doc1.txt");
-        tes("mencari AND: semarang macet", index.mencari(new String[]{"semarang", "macet"}, true).toString(),
-                "doc1.txt");
-        tes("mencari OR: kembang macet", index.mencari(new String[]{"kembang", "macet"}, false).toString(),
-                "doc1.txt doc3.txt doc5.txt doc6.txt doc9.txt");
-        tes("mencari AND: kembang xyz", index.mencari(new String[]{"kembang", "xyz"}, true).toString(), "");
-        tes("mencari OR: kembang xyz", index.mencari(new String[]{"kembang", "xyz"}, false).toString(),
-                "doc1.txt doc3.txt doc5.txt doc6.txt");
+//         //TES 
+//         System.out.println("\n=== TES OTOMATIS ===");
+//         tes("cekKata(kembang)", index.cekKata("kembang").toString(),
+//                 "doc1.txt doc3.txt doc5.txt doc6.txt");
+//         tes("cekKata(xyz) kata tidak ada", index.cekKata("xyz").toString(), "");
+//         tes("mencari 1 kata: kembang", index.mencari(new String[]{"kembang"}, true).toString(),
+//                 "doc1.txt doc3.txt doc5.txt doc6.txt");
+//         tes("mencari AND: kembang api", index.mencari(new String[]{"kembang", "api"}, true).toString(),
+//                 "doc1.txt doc3.txt doc5.txt doc6.txt");
+//         tes("mencari AND: kembang macet", index.mencari(new String[]{"kembang", "macet"}, true).toString(),
+//                 "doc1.txt");
+//         tes("mencari AND: semarang macet", index.mencari(new String[]{"semarang", "macet"}, true).toString(),
+//                 "doc1.txt");
+//         tes("mencari OR: kembang macet", index.mencari(new String[]{"kembang", "macet"}, false).toString(),
+//                 "doc1.txt doc3.txt doc5.txt doc6.txt doc9.txt");
+//         tes("mencari AND: kembang xyz", index.mencari(new String[]{"kembang", "xyz"}, true).toString(), "");
+//         tes("mencari OR: kembang xyz", index.mencari(new String[]{"kembang", "xyz"}, false).toString(),
+//                 "doc1.txt doc3.txt doc5.txt doc6.txt");
 
         // TES MANUAL
 //        Scanner in = new Scanner(System.in);

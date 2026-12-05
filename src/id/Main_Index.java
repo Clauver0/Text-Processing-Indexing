@@ -18,7 +18,7 @@ public class Main_Index {
 
     public static void main(String[] args) throws Exception {
         Scanner sc = new Scanner(System.in);
-        String path = "dokumen"; 
+        String path = "D:/Pemerolehan_Informasi/Koleksi/Koleksi";
         stem.isiKamus();
         File[] files = new File(path).listFiles();
 
@@ -46,13 +46,11 @@ public class Main_Index {
         while (jalan) {
             System.out.println();
             System.out.println("====================INDEXING======================");
-            System.out.println("1. Lihat Stemming Data");
+            System.out.println("1. Lihat Stemming dan Stopword Data");
             System.out.println("2. Lihat daftar dictionary");
-            System.out.println("3. Nambah kata/ dokumen");
-            System.out.println("4. Cari Dokumen 1 kata");
-            System.out.println("5. Cari Dokumen lebih dari 1 kata");
-            System.out.println("6. Exit");
-            
+            System.out.println("3. cari dokumen dengan 1 kata ");
+            System.out.println("4. Cari Dokumen Dengan Kata");
+            System.out.println("5. Exit");
             System.out.print("Pilih Menu : ");
             String pilihan = sc.nextLine().trim();
 
@@ -61,26 +59,20 @@ public class Main_Index {
 
             }else if(pilihan.equals("2")){
              bagainDictionary();
-             
-            }else if (pilihan.equals("3")){
-                tambahDokumen(sc,path);
-
-                files = new File(path).listFiles(); // update daftar file setelah menambah dokumen
-                stem.isiKamus();
-
-            }else if (pilihan.equals("4")) {
-                System.out.print("Masukkan 1 kata : ");
+            }else if (pilihan.equals("3")) {
+                System.out.print("Masukkan kata : ");
                 String kata = sc.nextLine().trim();
                 cari(kata, true);
 
-            } else if (pilihan.equals("5")) {
+            } 
+            else if (pilihan.equals("4")) {
                 System.out.print("Masukkan beberapa kata : ");
                 String kalimat = sc.nextLine().trim();
                 System.out.print("Mode (1 = AND, 2 = OR) : ");
                 String mode = sc.nextLine().trim();
                 cari(kalimat, mode.equals("1"));
 
-            } else if (pilihan.equals("6")) {
+            } else if (pilihan.equals("5")) {
                 System.out.println("Program selesai.");
                 jalan = false;
 
@@ -173,43 +165,4 @@ public class Main_Index {
             
         }
     }
-
-// Menu 3: menambahkan dokumen baru ke Inverted Index
-static void tambahDokumen(Scanner sc, String path) throws IOException {
-
-    System.out.print("Masukkan nama dokumen baru (contoh: doc1.txt): ");
-    String namaFile = sc.nextLine().trim();
-
-    File file = new File(path, namaFile);
-
-    // Memeriksa apakah nama dokumen sudah digunakan
-    if (file.exists()) {
-        System.out.println("Dokumen sudah tersedia.");
-        return;
-    }
-
-    // Memasukkan isi dokumen
-    System.out.println("Masukkan isi dokumen:");
-    String isi = sc.nextLine();
-
-    if (isi.trim().equals("")) {
-        System.out.println("Isi dokumen tidak boleh kosong.");
-        return;
-    }
-
-    // Menyimpan dokumen baru ke folder dokumen
-    Files.write(file.toPath(), isi.getBytes("UTF-8"));
-
-    // Melakukan preprocessing
-    List<String> terms = proses(isi);
-
-    // Memasukkan term dan ID dokumen ke Inverted Index
-    for (int i = 0; i < terms.size(); i++) {
-        String term = terms.get(i);
-        index.add(term, namaFile);
-    }
-
-    System.out.println("Dokumen berhasil ditambahkan ke Inverted Index.");
-}
-
 }
