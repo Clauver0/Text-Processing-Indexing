@@ -18,7 +18,7 @@ public class Main_Index {
 
     public static void main(String[] args) throws Exception {
         Scanner sc = new Scanner(System.in);
-        String path = "\\Text-Processing-Indexing\\dokumen";
+        String path = "dokumen";
         stem.isiKamus();
         File[] files = new File(path).listFiles();
 
@@ -49,7 +49,7 @@ public class Main_Index {
             System.out.println("1. Lihat Stemming dan Stopword Data");
             System.out.println("2. Lihat daftar dictionary");
             System.out.println("3. cari dokumen dengan 1 kata ");
-            System.out.println("4. Cari Dokumen Dengan Kata");
+            System.out.println("4. Cari dokumen lebih dari 1Kata");
             System.out.println("5. Exit");
             System.out.print("Pilih Menu : ");
             String pilihan = sc.nextLine().trim();
