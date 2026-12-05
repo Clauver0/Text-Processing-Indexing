@@ -16,7 +16,7 @@ public class Main_Index {
 
     public static void main(String[] args) throws Exception {
         Scanner sc = new Scanner(System.in);
-        String path = "D:/Pemerolehan_Informasi/Koleksi/Koleksi";
+        String path = "\\Text-Processing-Indexing\\dokumen";
         stem.isiKamus();
         File[] files = new File(path).listFiles();
 
@@ -69,7 +69,7 @@ public class Main_Index {
                 String mode = sc.nextLine().trim();
                 cari(kalimat, mode.equals("1"));
 
-            } else if (pilihan.equals("4")) {
+            } else if (pilihan.equals("5")) {
                 System.out.println("Program selesai.");
                 jalan = false;
 
