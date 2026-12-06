@@ -50,30 +50,41 @@ public class InvertedIndexBasic {
     
     // untuk mencari 1 kata atau lebih. AND dan OR
     public LinkedListOrderedUnique<Document>mencari(String[]kata, boolean and){
+        // Membuat LinkedList kosong untuk menampung hasil pencarian
         LinkedListOrderedUnique<Document> hasil = new LinkedListOrderedUnique<Document>();
         
         if (and ){
+            // Mengambil semua dokumen yang mengandung kata kunci pertama
             for (Document d : cekKata(kata[0])){
-                boolean adaDiSemua = true ;
+                boolean adaDiSemua = true ;  // Menganggap dokumen mengandung semua kata kunci
                 
+                // Memeriksa kata kunci kedua dan seterusnya
                 for (int i = 1; i < kata.length; i++){
+                    // Memeriksa apakah dokumen yang sama juga mengandung
+                // kata kunci yang sedang diperiksa
                     if (cekKata(kata[i]).get(d) == null){
+
+                         // Jika dokumen tidak ditemukan,
+                    // berarti dokumen tidak mengandung semua kata kunci
                            adaDiSemua = false;
                         
                     }
                 }
+                 // Jika dokumen mengandung semua kata kunci,
+            // masukkan dokumen ke dalam daftar hasil pencarian
                 if (adaDiSemua) hasil.add(d);
    
             }
         }else{
             // or dokument cukup membuat salah satu 
-            for (String k : kata) {
-                for (Document d : cekKata(k)) {
-                    hasil.addSort(d); // 
+            for (String k : kata) { // Mengambil setiap kata kunci yang dimasukkan pengguna
+                for (Document d : cekKata(k)) {  // Mengambil semua dokumen yang mengandung kata tersebut
+                    hasil.addSort(d);  // Memasukkan dokumen ke hasil pencarian secara terurut
+                // Jika dokumen sudah ada, tidak dimasukkan kembali
                 }
             }
         }
-        return hasil;
+        return hasil; // Mengembalikan daftar dokumen hasil pencarian
     }
     
     @Override
