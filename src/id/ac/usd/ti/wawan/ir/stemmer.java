@@ -7,9 +7,10 @@ import java.util.Set;
 import jsastrawi.morphology.Lemmatizer;
 
 public class stemmer {
+     // Menyimpan seluruh kata dasar dari file root-words.txt.
       private final Set<String> kamus = new HashSet<>();
 
-    // Urutan penting: aturan luluh (ada huruf pengganti) ditaruh SEBELUM aturan umum
+     // Daftar aturan awalan
     private static final String[][] awal = {
         {"",""},
         {"memper",""}, {"diper",""}, {"menge",""}, {"penge",""},
@@ -19,12 +20,17 @@ public class stemmer {
         {"peny",""}, {"peng",""}, {"pem",""}, {"pen",""}, {"per",""}, {"pe",""},
         {"ber",""}, {"be",""}, {"ter",""}, {"te",""}, {"di",""}, {"ke",""}, {"se",""}
     };
+
+    // Daftar akhiran 
     private static final String[] akhir = {"", "kan", "lah", "kah", "an", "tah", "pun", "nya", "mu", "ku", "i"};
 
+     // Membaca file root-words.txt (kamus bawaan JSastrawi)
+      // lalu memasukkan setiap kata ke HashSet kamus.
     public void isiKamus() throws Exception {
+         // Ambil file kamus dari dalam JAR JSastrawi
         InputStream in = Lemmatizer.class.getResourceAsStream("/root-words.txt");
         if (in == null) {
-            throw new Exception("root-words.txt tidak ditemukan. Pastikan JAR JSastrawi ada di Libraries.");
+            throw new Exception("root-words.txt tidak ditemukan");
         }
         try (BufferedReader br = new BufferedReader(new InputStreamReader(in))) {
             String baris;
