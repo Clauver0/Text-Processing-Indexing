@@ -80,7 +80,6 @@ public static List<String> stemming(List<String> tokens) throws Exception {
 class stemmer {
       private final Set<String> kamus = new HashSet<>();
 
-    // Urutan penting: aturan luluh (ada huruf pengganti) ditaruh SEBELUM aturan umum
     private static final String[][] awal = {
         {"",""},
         {"memper",""}, {"diper",""}, {"menge",""}, {"penge",""},
